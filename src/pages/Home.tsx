@@ -36,7 +36,7 @@ const ESGBadge = ({
         y: active ? -3 : 0,
       }}
       className={clsx(
-        "flex flex-col items-center justify-center p-2.5 md:p-3 rounded-lg border backdrop-blur-md transition-all duration-500 w-20 md:w-24 relative overflow-hidden",
+        "flex flex-col items-center justify-center p-2 sm:p-2.5 md:p-3 rounded-lg border backdrop-blur-md transition-all duration-500 w-16 sm:w-20 md:w-24 relative overflow-hidden",
         "bg-black/40 border-white/10",
         active && `shadow-[0_0_20px_rgba(0,166,81,0.6)] border-${type === 'E' ? 'esg-green' : type === 'S' ? 'gmr-blue' : 'gmr-red'}/50`
       )}
@@ -97,10 +97,10 @@ const ESGBadge = ({
       )}
 
       <div className="text-white mb-1 relative z-10">{icon[type]}</div>
-      <h3 className="text-xl md:text-2xl font-display font-bold text-white mb-0.5 relative z-10">
+      <h3 className="text-lg sm:text-xl md:text-2xl font-display font-bold text-white mb-0.5 relative z-10">
         {type}
       </h3>
-      <p className="text-white/90 text-[7px] md:text-[8px] font-bold tracking-wider uppercase relative z-10 text-center leading-tight">
+      <p className="text-white/90 text-[6px] sm:text-[7px] md:text-[8px] font-bold tracking-wider uppercase relative z-10 text-center leading-tight px-1">
         {label}
       </p>
     </motion.div>
@@ -228,12 +228,12 @@ export default function Home() {
       <div className="fixed inset-0 z-0 opacity-10 pointer-events-none bg-[size:50px_50px] bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)]"></div>
 
       {/* Main Content Container */}
-      <div className="relative z-10 container mx-auto px-6 py-6 flex flex-col gap-8">
+      <div className="relative z-10 container mx-auto px-3 sm:px-6 py-4 sm:py-6 flex flex-col gap-4 sm:gap-8">
         {/* Header Section with Integrated Steps */}
-        <header className="flex flex-col gap-4 bg-black/30 backdrop-blur-md p-6 rounded-2xl border border-white/5">
+        <header className="flex flex-col gap-3 sm:gap-4 bg-black/60 sm:bg-black/30 backdrop-blur-md p-4 sm:p-6 rounded-xl sm:rounded-2xl border border-white/10 sm:border-white/5">
           {/* Top Row: Logo, Title, and ESG/Button */}
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
-            <div className="flex items-center gap-6 flex-1">
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 sm:gap-6">
+            <div className="flex items-center gap-3 sm:gap-6 flex-1 w-full">
               {/* GMR Logo */}
               <motion.div
                 initial={{ opacity: 0, scale: 0.8 }}
@@ -244,7 +244,7 @@ export default function Home() {
                 <img 
                   src="/gmr-logo.png" 
                   alt="GMR Logo" 
-                  className="h-16 md:h-20 w-auto object-contain"
+                  className="h-12 sm:h-16 md:h-20 w-auto object-contain"
                 />
               </motion.div>
 
@@ -252,13 +252,13 @@ export default function Home() {
               <div className="flex-1 min-w-0">
                 <motion.div
                   initial={{ width: 0 }}
-                  animate={{ width: "60px" }}
-                  className="h-0.5 bg-gmr-red mb-2"
+                  animate={{ width: "40px" }}
+                  className="h-0.5 bg-gmr-red mb-1.5 sm:mb-2"
                 />
                 <motion.h1
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
-                  className="text-2xl md:text-4xl lg:text-5xl font-display font-bold tracking-tight text-white leading-tight"
+                  className="text-lg sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-display font-bold tracking-tight text-white leading-tight"
                 >
                   FROM SHOPFLOOR 5S TO{" "}
                   <span className="text-transparent bg-clip-text bg-linear-to-r from-esg-green to-blue-400">
@@ -269,7 +269,7 @@ export default function Home() {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ delay: 0.2 }}
-                  className="text-xs md:text-sm text-white/60 font-medium mt-1.5 tracking-wider uppercase font-display"
+                  className="text-[10px] sm:text-xs md:text-sm text-white/70 sm:text-white/60 font-medium mt-1 sm:mt-1.5 tracking-wider uppercase font-display"
                 >
                   Turning Daily Discipline into Sustainable Performance
                 </motion.p>
@@ -285,7 +285,7 @@ export default function Home() {
                   animate={{ opacity: 1, x: 0, scale: 1 }}
                   exit={{ opacity: 0, x: 20, scale: 0.9 }}
                   transition={{ duration: 0.4 }}
-                  className="flex gap-2.5 shrink-0"
+                  className="flex gap-2 sm:gap-2.5 shrink-0 w-full md:w-auto justify-center md:justify-end"
                 >
                   <ESGBadge type="E" label="ENVIRONMENT" active={isESGActive("E")} />
                   <ESGBadge type="S" label="SOCIAL" active={isESGActive("S")} />
@@ -304,7 +304,7 @@ export default function Home() {
                     onClick={() => setShowSteps(true)}
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
-                    className="group relative px-6 py-3 bg-linear-to-r from-gmr-blue to-gmr-red rounded-full font-display font-bold text-sm md:text-base tracking-wider uppercase text-white shadow-[0_0_20px_rgba(0,84,166,0.5)] hover:shadow-[0_0_40px_rgba(0,84,166,0.8)] transition-all duration-300 overflow-hidden"
+                    className="group relative px-4 sm:px-6 py-2.5 sm:py-3 bg-linear-to-r from-gmr-blue to-gmr-red rounded-full font-display font-bold text-xs sm:text-sm md:text-base tracking-wider uppercase text-white shadow-[0_0_20px_rgba(0,84,166,0.5)] hover:shadow-[0_0_40px_rgba(0,84,166,0.8)] transition-all duration-300 overflow-hidden w-full sm:w-auto"
                   >
                     <div className="absolute inset-0 bg-linear-to-r from-white/0 via-white/20 to-white/0 -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
                     <span className="relative z-10 flex items-center gap-2">
@@ -330,9 +330,9 @@ export default function Home() {
                 animate={{ opacity: 1, height: "auto" }}
                 exit={{ opacity: 0, height: 0 }}
                 transition={{ duration: 0.5, ease: "easeOut" }}
-                className="w-full overflow-hidden border-t border-white/10 pt-4"
+                className="w-full overflow-hidden border-t border-white/10 pt-4 mt-2"
               >
-                <div className="flex flex-wrap justify-center gap-4 md:gap-8 items-center">
+                <div className="flex flex-wrap justify-center gap-3 sm:gap-4 md:gap-8 items-center px-2">
                   {steps.map((step, index) => {
                     const isActive = activeStep?.id === step.id;
                     return (
@@ -355,20 +355,20 @@ export default function Home() {
                           //   }, 100);
                           // }
                         }}
-                        className="group flex flex-col items-center gap-2 focus:outline-none transition-all duration-300"
+                        className="group flex flex-col items-center gap-1.5 sm:gap-2 focus:outline-none transition-all duration-300 flex-shrink-0"
                       >
                         <div
                           className={clsx(
-                            "relative w-14 h-14 md:w-20 md:h-20 rounded-full border-2 flex items-center justify-center transition-all duration-300",
+                            "relative w-16 h-16 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-full border-2 flex items-center justify-center transition-all duration-300",
                             isActive
                               ? "bg-gmr-blue border-white shadow-[0_0_30px_rgba(0,84,166,0.8)] scale-110"
-                              : "bg-black/80 border-white/20 group-hover:border-white group-hover:bg-white/10",
+                              : "bg-black/90 border-white/30 group-hover:border-white group-hover:bg-white/10",
                           )}
                         >
                           <span
                             className={clsx(
-                              "text-lg md:text-2xl font-display font-bold",
-                              isActive ? "text-white" : "text-white/60",
+                              "text-xl sm:text-xl md:text-2xl font-display font-bold",
+                              isActive ? "text-white" : "text-white/80",
                             )}
                           >
                             {step.id}
@@ -429,10 +429,10 @@ export default function Home() {
                         </div>
                         <span
                           className={clsx(
-                            "text-[10px] md:text-xs font-bold tracking-widest uppercase transition-colors duration-300",
+                            "text-[9px] sm:text-[10px] md:text-xs font-bold tracking-wider sm:tracking-widest uppercase transition-colors duration-300 text-center leading-tight",
                             isActive
                               ? "text-white"
-                              : "text-white/40 group-hover:text-white/70",
+                              : "text-white/60 group-hover:text-white/90",
                           )}
                         >
                           {step.name}
@@ -454,10 +454,8 @@ export default function Home() {
           <AnimatePresence mode="wait">
             {activeStep ? (
               <div className="w-full flex flex-col gap-6 lg:gap-8">
-                {/* Top Row: Video and Info Panels */}
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-                  {/* Left: Video Player Card - 60-70% width */}
-                  <div className="lg:col-span-8 relative group rounded-2xl lg:rounded-3xl overflow-hidden border border-white/10 shadow-2xl aspect-video">
+                {/* Full Width Video */}
+                <div className="w-full relative group rounded-xl sm:rounded-2xl lg:rounded-3xl overflow-hidden border border-white/10 shadow-2xl min-h-[600px] sm:min-h-0 sm:aspect-video">
                   {/* Single Video for Active Step */}
                   <AnimatePresence mode="wait">
                     <motion.video
@@ -509,14 +507,14 @@ export default function Home() {
                   </div>
                 </div>
 
-                {/* Right: Info Panels - 30-40% width - Animated */}
+                {/* Info Panels - Below Video in Row */}
                 <motion.div
                   key={activeStep.id}
-                  initial={{ opacity: 0, x: 40 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: 40 }}
+                  initial={{ opacity: 0, y: 40 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 40 }}
                   transition={{ duration: 0.5 }}
-                  className="lg:col-span-4 flex flex-col gap-4 sm:gap-6"
+                  className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6"
                 >
                   <motion.div
                     initial={{ opacity: 0, x: 20 }}
@@ -594,7 +592,6 @@ export default function Home() {
                     </div>
                   </motion.div>
                 </motion.div>
-              </div>
 
               {/* Full Width Image Gallery - Below Video and Panels */}
               <motion.div
@@ -648,7 +645,7 @@ export default function Home() {
                 className="w-full relative"
               >
                 {/* Full-Width Video Card */}
-                <div className="relative group rounded-3xl overflow-hidden border border-white/10 shadow-[0_20px_60px_rgba(0,0,0,0.5)] aspect-[21/9] bg-black">
+                <div className="relative group rounded-xl sm:rounded-2xl md:rounded-3xl overflow-hidden border border-white/10 shadow-[0_20px_60px_rgba(0,0,0,0.5)] min-h-[600px] sm:min-h-0 sm:aspect-video md:aspect-21/9 bg-black">
                   {/* Video Backgrounds with Crossfade - Landing Page */}
                   {landingVideos.map((videoSrc, index) => (
                     <video
@@ -690,31 +687,32 @@ export default function Home() {
                         animate={{ opacity: 1, x: 0 }}
                         exit={{ opacity: 0, x: 50 }}
                         transition={{ duration: 0.6, ease: "easeOut" }}
-                        className="absolute inset-y-0 right-0 flex items-center justify-end p-8 md:p-12 z-30"
+                        className="absolute inset-0 flex items-center justify-center md:justify-end z-30"
                       >
-                        <div className="max-w-xl w-full bg-black/70 backdrop-blur-xl border border-white/20 rounded-2xl p-6 md:p-8 shadow-2xl">
-                          {/* Header */}
-                          <div className="mb-5">
+                        <div className="w-full h-full max-w-2xl md:max-w-xl flex items-start sm:items-end md:items-center justify-center p-4 sm:p-5 md:p-6 lg:p-8">
+                          <div className="w-full bg-black/85 sm:bg-black/80 md:bg-black/70 backdrop-blur-xl border border-white/30 md:border-white/20 rounded-xl md:rounded-2xl p-4 sm:p-4 md:p-6 lg:p-8 shadow-2xl overflow-y-auto max-h-full scrollbar-hide">
+                            {/* Header */}
+                            <div className="mb-3 sm:mb-3 md:mb-5">
                             <motion.div
                               initial={{ width: 0 }}
-                              animate={{ width: "80px" }}
+                              animate={{ width: "50px" }}
                               transition={{ delay: 0.3 }}
-                              className="h-1 bg-linear-to-r from-gmr-blue to-gmr-red mb-3"
+                              className="h-0.5 md:h-1 bg-linear-to-r from-gmr-blue to-gmr-red mb-2 md:mb-3"
                             />
-                            <h3 className="text-2xl md:text-3xl lg:text-4xl font-display font-bold text-white mb-3 leading-tight">
+                            <h3 className="text-base sm:text-base md:text-lg lg:text-2xl xl:text-3xl font-display font-bold text-white mb-2 md:mb-3 leading-tight">
                               Discover the Power of{" "}
                               <span className="text-transparent bg-clip-text bg-linear-to-r from-esg-green via-gmr-blue to-gmr-red">
                                 5S Methodology
                               </span>
                             </h3>
-                            <p className="text-white/80 text-sm md:text-base leading-relaxed">
+                            <p className="text-white/90 md:text-white/80 text-xs sm:text-xs md:text-sm lg:text-base leading-relaxed">
                               Transform your workplace from chaos to excellence. The 5S methodology creates 
                               a culture of continuous improvement that drives Environmental, Social, and Governance excellence.
                             </p>
                           </div>
 
                           {/* Key Benefits Stack */}
-                          <div className="space-y-3 mb-5">
+                          <div className="space-y-2 sm:space-y-2 md:space-y-3 mb-3 sm:mb-3 md:mb-5">
                             {[
                               { icon: "E", text: "Reduce waste", subtext: "Environmental impact", color: "esg-green", iconComp: Leaf },
                               { icon: "S", text: "Enhance safety", subtext: "Employee well-being", color: "gmr-blue", iconComp: Users },
@@ -725,17 +723,17 @@ export default function Home() {
                                 initial={{ opacity: 0, x: 30 }}
                                 animate={{ opacity: 1, x: 0 }}
                                 transition={{ delay: 0.4 + idx * 0.1 }}
-                                className="bg-white/10 backdrop-blur-sm p-4 rounded-xl border border-white/20 hover:border-white/40 hover:bg-white/15 transition-all duration-300 group cursor-pointer"
+                                className="bg-white/15 md:bg-white/10 backdrop-blur-sm p-2.5 sm:p-3 md:p-4 rounded-lg md:rounded-xl border border-white/30 md:border-white/20 hover:border-white/40 hover:bg-white/20 md:hover:bg-white/15 transition-all duration-300 group cursor-pointer"
                               >
-                                <div className="flex items-start gap-3">
-                                  <div className={`w-11 h-11 rounded-lg bg-${benefit.color}/20 border border-${benefit.color}/40 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform`}>
-                                    <benefit.iconComp className={`w-5 h-5 text-${benefit.color}`} />
+                                <div className="flex items-start gap-2.5 sm:gap-3">
+                                  <div className={`w-9 h-9 sm:w-9 sm:h-9 md:w-11 md:h-11 rounded-lg bg-${benefit.color}/20 border border-${benefit.color}/40 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform`}>
+                                    <benefit.iconComp className={`w-4 h-4 sm:w-4 sm:h-4 md:w-5 md:h-5 text-${benefit.color}`} />
                                   </div>
-                                  <div className="flex-1">
-                                    <h4 className="text-white font-display font-bold text-base mb-0.5">
+                                  <div className="flex-1 min-w-0">
+                                    <h4 className="text-white font-display font-bold text-sm sm:text-sm md:text-base mb-0.5">
                                       {benefit.text}
                                     </h4>
-                                    <p className="text-white/60 text-xs">
+                                    <p className="text-white/70 md:text-white/60 text-[10px] sm:text-[10px] md:text-xs">
                                       {benefit.subtext}
                                     </p>
                                   </div>
@@ -749,23 +747,24 @@ export default function Home() {
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
                             transition={{ delay: 0.8 }}
-                            className="pt-4 border-t border-white/20"
+                            className="pt-3 sm:pt-3 md:pt-4 border-t border-white/30 md:border-white/20"
                           >
-                            <div className="flex items-center gap-2 text-gmr-blue mb-2">
-                              <span className="w-2 h-2 bg-gmr-blue rounded-full animate-pulse"></span>
-                              <span className="text-xs font-bold tracking-wider uppercase">Ready to explore</span>
+                            <div className="flex items-center gap-2 text-gmr-blue mb-1.5 sm:mb-1.5 md:mb-2">
+                              <span className="w-1.5 h-1.5 sm:w-1.5 sm:h-1.5 md:w-2 md:h-2 bg-gmr-blue rounded-full animate-pulse"></span>
+                              <span className="text-[10px] sm:text-[10px] md:text-xs font-bold tracking-wider uppercase">Ready to explore</span>
                             </div>
-                            <p className="text-white/60 text-xs leading-relaxed">
+                            <p className="text-white/80 md:text-white/60 text-[10px] sm:text-[10px] md:text-xs leading-relaxed">
                               Select any step above to explore detailed processes
                             </p>
                           </motion.div>
+                        </div>
                         </div>
                       </motion.div>
                     )}
                   </AnimatePresence>
 
                   {/* Bottom Info Bar - Always visible */}
-                  <div className="absolute bottom-0 left-0 right-0 p-8 z-30">
+                  <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-6 md:p-8 z-30">
                     <motion.div
                       initial={{ opacity: 0, y: 20 }}
                       animate={{ opacity: 1, y: 0 }}
@@ -773,13 +772,13 @@ export default function Home() {
                       className="flex items-end justify-between"
                     >
                       <div>
-                        <div className="inline-flex items-center gap-2 bg-gmr-blue/90 backdrop-blur-md px-4 py-2 rounded-full mb-3">
-                          <div className="w-2 h-2 bg-white rounded-full animate-pulse"></div>
-                          <span className="text-white text-xs md:text-sm font-bold tracking-wider uppercase">
+                        <div className="inline-flex items-center gap-1.5 sm:gap-2 bg-gmr-blue/90 backdrop-blur-md px-3 sm:px-4 py-1.5 sm:py-2 rounded-full mb-2 sm:mb-3">
+                          <div className="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-white rounded-full animate-pulse"></div>
+                          <span className="text-white text-[10px] sm:text-xs md:text-sm font-bold tracking-wider uppercase">
                             5S to ESG Journey
                           </span>
                         </div>
-                        <h2 className="text-3xl md:text-4xl lg:text-6xl font-display font-bold text-white leading-tight mb-2">
+                        <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-6xl font-display font-bold text-white leading-tight mb-2">
                           Your Path to<br/>
                           <span className="text-transparent bg-clip-text bg-linear-to-r from-esg-green to-gmr-blue">
                             Sustainable Excellence
@@ -795,11 +794,11 @@ export default function Home() {
         </div>
 
         {/* Footer Branding */}
-        <footer className="mt-12 pt-8 border-t border-white/5 flex justify-between items-center opacity-40 hover:opacity-100 transition-opacity">
-          <div className="text-[10px] font-bold tracking-[0.4em] uppercase">
+        <footer className="mt-8 sm:mt-12 pt-4 sm:pt-8 border-t border-white/5 flex flex-col sm:flex-row gap-2 sm:gap-0 justify-between items-center opacity-40 hover:opacity-100 transition-opacity text-center sm:text-left">
+          <div className="text-[9px] sm:text-[10px] font-bold tracking-[0.3em] sm:tracking-[0.4em] uppercase">
             GKEL Sustainability Unit
           </div>
-          <div className="text-[10px] font-bold tracking-[0.4em] uppercase">
+          <div className="text-[9px] sm:text-[10px] font-bold tracking-[0.3em] sm:tracking-[0.4em] uppercase">
             Zero Waste • Zero Harm • Zero Bias
           </div>
         </footer>
